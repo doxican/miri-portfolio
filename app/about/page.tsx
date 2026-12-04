@@ -22,7 +22,7 @@ const employmentHistory = [
         description:
           "Working with clients to define, design and deliver end-to-end digital services and products, from user research and service architecture through to wireframes, UI design, and design systems.",
         fullDescription:
-          "Freelance practice working with government, health, and product-led organisations. For selected client work and project detail, see Notable Projects & Platforms below.",
+          "Freelance practice working with government and product-led organisations. For selected client work and project detail, see Notable Projects & Platforms below.",
       },
     ],
   },
@@ -42,7 +42,7 @@ const employmentHistory = [
               "Designed an internal database for logging and tracking identified school defects, with integrated calendar and budget functionality to support management oversight and reporting. The platform replaced fragmented manual processes with a structured, searchable system that gave teams visibility across maintenance schedules and financial planning.",
           },
           {
-            title: "Platform 2 — Approval Workflow Application",
+            title: "Platform 2 — From paper trail to approval pipeline",
             description:
               "Designed an end-to-end approval workflow application facilitating assessment, review, and sign-off stages for internal requests. The service reduced ambiguity at each handoff point and gave decision-makers a clear, auditable view of progression through the approval process.",
           },
@@ -58,15 +58,15 @@ const notableProjects = [
     location: "London, UK",
     roles: [
       {
-        title: "Service Designer — GovService Platform",
+        title: "Product / service designer",
         dates: "2025–2026",
         highlights: [
-          "Designed an end-to-end digital service to manage consultation and engagement projects across a central service team, covering intake through to publication.",
-          "Mapped existing workflows and designed the service architecture, user journeys, and interface across multiple user roles within an established government platform.",
-          "Developed a reporting dashboard giving teams real-time visibility of project stages, supporting accountability and decision-making across the organisation.",
+          "Designed the requirements and wireframes for an end-to-end digital service to manage consultation and engagement projects, covering requests through to publication.",
+          "Mapped existing workflows and designed the service architecture, user journeys, and interface across three connected roles: requester, team, and manager.",
+          "Designed a shared dashboard so the team and managers see one view of case stages and next actions.",
         ],
         fullDescription:
-          "Working within the constraints of an existing government platform, identified pain points across the team's fragmented manual processes and redesigned them as a structured, trackable digital workflow. The service reduced ambiguity at each handoff stage and gave leadership clear oversight of consultation activity across the organisation.",
+          "Working within the constraints of an existing government platform, I mapped the team's fragmented manual processes and turned them into a structured, trackable digital workflow. The requirements and wireframes were handed to the development team for the Granicus build. The next iteration adds evaluation, so the service can close the loop with residents once a consultation is live.",
       },
     ],
   },
@@ -117,7 +117,7 @@ export default function About() {
             </p>
             <p>
               Before moving fully into design, I spent several years as a policy
-              officer at the Department of Education, leading digital
+              manager at the Department of Education, leading digital
               transformation projects and shaping services used by school
               leaders, staff, and communities. That experience taught me how to
               navigate complexity, work across stakeholders, and design with

@@ -448,7 +448,7 @@ export const projects: Project[] = [
       "Internal workflow design for public consultations at Hounslow Council",
     client: "London Borough of Hounslow",
     role: "Product / service designer",
-    dates: "2026",
+    dates: "2025–2026",
     location: "London, UK",
     overview: [
       "Hounslow Council wants residents to help shape the decisions that affect them. Public consultations are central to that — but the internal process behind each one was held together by forms and email, with no shared view of where a request stood or whether it was ready to go live.",
