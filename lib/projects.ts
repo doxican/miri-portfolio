@@ -32,6 +32,7 @@ export type Project = {
     content?: string | string[];
     bullets?: string[];
     collapsibleBullets?: boolean;
+    collapsibleBulletsOpen?: boolean;
     bulletsLabel?: string;
     link?: {
       href?: string;
@@ -43,6 +44,8 @@ export type Project = {
     numberedSubsections?: boolean;
     collapsibleSubsections?: boolean;
     collapsibleSubsectionsLabel?: string;
+    collapsibleSubsectionsOpen?: boolean;
+    afterSubsections?: string;
     subsections?: {
       title: string;
       content?: string | string[];
@@ -460,7 +463,7 @@ export const projects: Project[] = [
     ],
     roleSummary: [
       "Process mapping · Service blueprint · Stakeholder workshops · System requirements · Wireframes for requester, team and manager views · Shared dashboard · Handover to the internal development team",
-      "Working in-house, I ran working sessions with the C&E team, the Head of Engagement and requesters from service areas, and worked with the internal development team through handover.",
+      "Working in-house, I ran working sessions with the C&E team, the Head of Service and requesters from service areas, and worked with the internal development team through handover.",
     ],
     highlights: [],
     coverImage: {
@@ -509,7 +512,7 @@ export const projects: Project[] = [
           {
             title: "Agree",
             content:
-              "Ran working sessions with the team, the Head of Engagement and requesters to agree one future workflow.",
+              "Ran working sessions with the team, the Head of Service and requesters to agree one future workflow.",
           },
           {
             title: "Define and design",
@@ -548,6 +551,7 @@ export const projects: Project[] = [
           "Publishing is the goal of this release. Evaluation is the planned extension that closes the loop.",
         ],
         collapsibleBullets: true,
+        collapsibleBulletsOpen: true,
         bulletsLabel: "Requirements",
         bullets: [
           "Structured request form that asks for the C&E plan, communications plan and EqIA — so requests arrive complete the first time.",
@@ -566,11 +570,14 @@ export const projects: Project[] = [
           "I designed three connected views on one design system, extracted from the existing colleague portal so the new screens would feel familiar.",
         numberedSubsections: true,
         collapsibleSubsectionsLabel: "Main design choices",
+        collapsibleSubsectionsOpen: true,
+        afterSubsections:
+          "I walked the C&E team through the wireframes before handover.",
         subsections: [
           {
             title: "Requester journey",
             content: [
-              "I recreated the current form, critiqued it, and redesigned it around ten improvements:",
+              "I recreated the current form, critiqued it, and redesigned it around ten improvements, some of which include:",
             ],
             bullets: [
               "A four-section progress stepper instead of nine wrapping tabs",

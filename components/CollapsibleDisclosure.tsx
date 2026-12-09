@@ -5,6 +5,7 @@ import { useId, useState, type ReactNode } from "react";
 type CollapsibleDisclosureProps = {
   label: string;
   children: ReactNode;
+  defaultOpen?: boolean;
 };
 
 function Chevron({ open }: { open: boolean }) {
@@ -31,8 +32,9 @@ function Chevron({ open }: { open: boolean }) {
 export default function CollapsibleDisclosure({
   label,
   children,
+  defaultOpen = false,
 }: CollapsibleDisclosureProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const panelId = useId();
 
   return (

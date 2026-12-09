@@ -266,6 +266,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <CollapsibleBulletList
                 bullets={section.bullets}
                 expandLabel={section.bulletsLabel ?? "See more"}
+                defaultOpen={section.collapsibleBulletsOpen}
               />
             ) : (
               <ul className="list-disc space-y-3 pl-5 text-muted">
@@ -458,7 +459,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               );
 
               return section.collapsibleSubsectionsLabel ? (
-                <CollapsibleDisclosure label={section.collapsibleSubsectionsLabel}>
+                <CollapsibleDisclosure
+                  label={section.collapsibleSubsectionsLabel}
+                  defaultOpen={section.collapsibleSubsectionsOpen}
+                >
                   {subsectionsContent}
                 </CollapsibleDisclosure>
               ) : (
@@ -466,6 +470,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               );
             })()
             )
+          )}
+          {section.afterSubsections && (
+            <p className="text-lg leading-relaxed text-muted">
+              {section.afterSubsections}
+            </p>
           )}
           {section.imagesHeading && (
             <h3 className="pt-6 text-lg font-medium tracking-tight">
