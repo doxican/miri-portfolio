@@ -3,12 +3,13 @@ export type Project = {
   title: string;
   subtitle: string;
   client: string;
+  clientLabel?: string;
   role: string;
   dates: string;
   location: string;
   overview: string | string[];
   highlights: string[];
-  roleSummary?: string;
+  roleSummary?: string | string[];
   coverImage?: {
     src: string;
     alt: string;
@@ -446,17 +447,21 @@ export const projects: Project[] = [
     title: "Consultations and Engagement service",
     subtitle:
       "Internal workflow design for public consultations at Hounslow Council",
-    client: "London Borough of Hounslow",
-    role: "Project lead and product owner",
+    client: "London Borough of Hounslow (in-house)",
+    clientLabel: "Organisation",
+    role: "Product and service designer, Consultations and Engagement team",
     dates: "2025–2026",
     location: "London, UK",
     overview: [
       "Hounslow Council wants residents to help shape the decisions that affect them. Public consultations are central to that — but the internal process behind each one was held together by forms and email, with no shared view of where a request stood or whether it was ready to go live.",
-      "I redesigned that process as a structured digital service for the Consultations and Engagement team: from request through team review and manager approval to publication. The work covered process mapping, system requirements, and wireframes for three connected roles, ready for build in Granicus.",
+      "I redesigned that process as a structured digital service for the Consultations and Engagement team: from request through team review and manager approval to publication. The work covered process mapping, system requirements, and wireframes for three roles, handed over to the council's internal development team.",
       "The aim was straightforward: consultations that run on time, with clearer hand-offs between colleagues — and a foundation for closing the loop with residents once a consultation is live.",
+      "I did this from inside the team that runs the service: I mapped my own colleagues' process, then designed the system we would use ourselves.",
     ],
-    roleSummary:
-      "Process mapping · Service blueprint · Stakeholder workshops · System requirements · Wireframes for requester, team and manager views · Shared dashboard · Handoff to Granicus development",
+    roleSummary: [
+      "Process mapping · Service blueprint · Stakeholder workshops · System requirements · Wireframes for requester, team and manager views · Shared dashboard · Handover to the internal development team",
+      "Working in-house, I ran working sessions with the C&E team, the Head of Engagement and requesters from service areas, and worked with the internal development team through handover.",
+    ],
     highlights: [],
     coverImage: {
       src: "/work/hounslow-govservice/cover.png",
@@ -509,7 +514,7 @@ export const projects: Project[] = [
           {
             title: "Define and design",
             content:
-              "Turned the workflow into requirements and wireframes for the Granicus build, and refined them with the development team.",
+              "Turned the workflow into requirements and wireframes for the council's internal development team, and refined them with that team. The service had to be built on Granicus, the council's existing platform.",
           },
         ],
       },
@@ -539,7 +544,7 @@ export const projects: Project[] = [
       {
         title: "Defining requirements",
         content: [
-          "We agreed one workflow across the three roles. Two loops send work back: from the team to the requester, and from the manager to the team. I turned this into requirements for the Granicus build.",
+          "We agreed one workflow across the three roles. Two loops send work back: from the team to the requester, and from the manager to the team. I turned this into requirements for the council's internal development team.",
           "Publishing is the goal of this release. Evaluation is the planned extension that closes the loop.",
         ],
         collapsibleBullets: true,
@@ -602,12 +607,12 @@ export const projects: Project[] = [
       {
         title: "Outcome",
         content: [
-          "The requirements and wireframes were handed to the development team for the Granicus build.",
+          "Requirements and wireframes were handed over to the council's internal development team for build.",
           "The next iteration adds evaluation as an extension: findings analysed against agreed measures, feedback to residents, and lessons learnt fed into the next consultation. This is the step that fully closes the loop.",
         ],
         bullets: [
           "Process map and improvement backlog for the C&E service",
-          "System requirements for the Granicus build",
+          "System requirements for the build",
           "Wireframes for requester, team and manager views, plus a shared dashboard",
         ],
       },

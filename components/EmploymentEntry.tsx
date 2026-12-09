@@ -3,7 +3,8 @@ import LogoPlaceholder from "@/components/LogoPlaceholder";
 type EmploymentRole = {
   title: string;
   dates: string;
-  description: string;
+  description?: string;
+  highlights?: string[];
   fullDescription?: string;
   fullDescriptionLink?: { href: string; label: string };
   fullDescriptionSections?: { title: string; description: string }[];
@@ -41,9 +42,18 @@ export default function EmploymentEntry({
                   <h5 className="font-medium">{role.title}</h5>
                   <p className="text-sm text-muted">{role.dates}</p>
                 </div>
-                <p className="text-sm leading-relaxed text-muted">
-                  {role.description}
-                </p>
+                {role.description ? (
+                  <p className="text-sm leading-relaxed text-muted">
+                    {role.description}
+                  </p>
+                ) : null}
+                {role.highlights ? (
+                  <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+                    {role.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                ) : null}
                 <details className="group">
                   <summary className="cursor-pointer text-sm text-muted underline underline-offset-4 transition-colors hover:text-foreground">
                     Full description

@@ -12,6 +12,25 @@ export const metadata: Metadata = {
 
 const employmentHistory = [
   {
+    company: "London Borough of Hounslow",
+    type: "In-house",
+    location: "London, UK",
+    roles: [
+      {
+        title:
+          "Product and service designer, Consultations and Engagement team",
+        dates: "2025–2026",
+        highlights: [
+          "Designed the requirements and wireframes for an end-to-end digital service to manage consultation and engagement projects, covering requests through to publication.",
+          "Mapped existing workflows and designed the service architecture, user journeys, and interface across three connected roles: requester, team, and manager.",
+          "Designed a shared dashboard so the team and managers see one view of case stages and next actions.",
+        ],
+        fullDescription:
+          "Working within the constraints of an existing government platform, I mapped the team's fragmented manual processes and turned them into a structured, trackable digital workflow. The requirements and wireframes were handed over to the council's internal development team. The next iteration adds evaluation, so the service can close the loop with residents once a consultation is live.",
+      },
+    ],
+  },
+  {
     company: "Freelancer",
     type: "Self-employed",
     location: "Remote",
@@ -53,23 +72,6 @@ const employmentHistory = [
 ];
 
 const notableProjects = [
-  {
-    company: "London Borough of Hounslow",
-    location: "London, UK",
-    roles: [
-      {
-        title: "Project lead and product owner",
-        dates: "2025–2026",
-        highlights: [
-          "Designed the requirements and wireframes for an end-to-end digital service to manage consultation and engagement projects, covering requests through to publication.",
-          "Mapped existing workflows and designed the service architecture, user journeys, and interface across three connected roles: requester, team, and manager.",
-          "Designed a shared dashboard so the team and managers see one view of case stages and next actions.",
-        ],
-        fullDescription:
-          "Working within the constraints of an existing government platform, I mapped the team's fragmented manual processes and turned them into a structured, trackable digital workflow. The requirements and wireframes were handed to the development team for the Granicus build. The next iteration adds evaluation, so the service can close the loop with residents once a consultation is live.",
-      },
-    ],
-  },
   {
     company: "Chainhound",
     location: "Remote",

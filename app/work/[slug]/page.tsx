@@ -149,7 +149,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         <dl className="grid gap-4 border-t border-border pt-6 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-muted">Client</dt>
+            <dt className="text-muted">{project.clientLabel ?? "Client"}</dt>
             <dd className="mt-1 font-medium">{project.client}</dd>
           </div>
           <div>
@@ -201,9 +201,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       <section className="mb-16 space-y-4">
         <h2 className="text-2xl font-medium tracking-tight">My role</h2>
         {project.roleSummary ? (
-          <p className="text-lg leading-relaxed text-muted">
-            {project.roleSummary}
-          </p>
+          (Array.isArray(project.roleSummary)
+            ? project.roleSummary
+            : [project.roleSummary]
+          ).map((paragraph) => (
+            <p key={paragraph} className="text-lg leading-relaxed text-muted">
+              {paragraph}
+            </p>
+          ))
         ) : (
           <ul className="list-disc space-y-3 pl-5 text-muted">
             {project.highlights.map((highlight) => (
