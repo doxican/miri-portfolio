@@ -447,7 +447,7 @@ export const projects: Project[] = [
     subtitle:
       "Internal workflow design for public consultations at Hounslow Council",
     client: "London Borough of Hounslow",
-    role: "Product / service designer",
+    role: "Project lead and product owner",
     dates: "2025–2026",
     location: "London, UK",
     overview: [
@@ -853,7 +853,7 @@ export const projects: Project[] = [
     title: "School Asset Management Tool",
     subtitle: "Internal platform design for the Department of Education",
     client: "Department of Education",
-    role: "Manager, Policy",
+    role: "Project lead and product owner",
     dates: "2020–2022",
     location: "Australia",
     overview:
@@ -876,7 +876,7 @@ export const projects: Project[] = [
     title: "From paper trail to approval pipeline",
     subtitle: "End-to-end workflow design for internal requests",
     client: "Department of Education",
-    role: "Manager, Policy",
+    role: "Project lead and product owner",
     dates: "2020–2022",
     location: "Australia",
     overview: [

@@ -27,14 +27,14 @@ const employmentHistory = [
     ],
   },
   {
-    company: "Department of Education",
+    company: "Victorian School Building Authority, Department of Education",
     location: "Australia",
     roles: [
       {
-        title: "Manager, Policy",
+        title: "Project lead and product owner",
         dates: "2020–2022",
         description:
-          "Designed and delivered two internal digital platforms serving 1,500+ users across the department, combining policy expertise with a user-centred approach to solve real operational problems.",
+          "Design and build work from my years in policy. I designed and delivered two internal digital platforms serving 1,500+ users across the department, combining policy expertise with a user-centred approach to solve real operational problems.",
         fullDescriptionSections: [
           {
             title: "Platform 1 — School Asset Management Tool",
@@ -58,7 +58,7 @@ const notableProjects = [
     location: "London, UK",
     roles: [
       {
-        title: "Product / service designer",
+        title: "Project lead and product owner",
         dates: "2025–2026",
         highlights: [
           "Designed the requirements and wireframes for an end-to-end digital service to manage consultation and engagement projects, covering requests through to publication.",
@@ -95,6 +95,12 @@ const certificates = [
     issuer: "RMIT",
     logoSrc: "/logos/rmit.svg",
     logoAlt: "RMIT University logo",
+  },
+  {
+    name: "Data Science Bootcamp",
+    issuer: "Le Wagon",
+    logoSrc: "/logos/lewagon.svg",
+    logoAlt: "Le Wagon logo",
   },
 ];
 
@@ -172,8 +178,7 @@ export default function About() {
               </h3>
               <p className="max-w-3xl text-muted">
                 List below includes some notable freelance/contract positions and
-                platform memberships. For additional details you can download my
-                full resume.
+                platform memberships.
               </p>
               <div>
                 {notableProjects.map((entry) => (
@@ -186,7 +191,7 @@ export default function About() {
           <aside className="lg:sticky lg:top-8 lg:self-start">
             <div className="rounded-xl border border-border bg-placeholder/30 p-6">
               <h3 className="mb-4 text-xl font-medium tracking-tight">
-                Certificates
+                Certificates and education
               </h3>
               <ul className="divide-y divide-border">
                 {certificates.map((certificate, index) => (
