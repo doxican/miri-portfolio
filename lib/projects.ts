@@ -450,7 +450,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hounslow-govservice",
-    title: "GovService: from a live V1 to a V2 people can adopt",
+    title: "GovService: from a live Version 1 to a Version 2 people can adopt",
     subtitle:
       "Internal workflow design for public consultations at Hounslow Council",
     client: "London Borough of Hounslow (in-house)",
@@ -460,13 +460,13 @@ export const projects: Project[] = [
     location: "London, UK",
     overview: [
       "Hounslow runs public consultations so residents can shape council decisions. Behind each one is an internal request that used to travel by Microsoft Form and email.",
-      "I designed the first digital version of that service (V1), built by the council's development team in Granicus. It put requests, review and approval in one place for the first time. Once colleagues used it, their feedback showed where it still got in the way.",
-      "V2 keeps the V1 workflow and fixes what people struggled with. It focuses on moving a case forward, from request to publish, and keeps feedback loops offline for now so the team can adopt it easily.",
+      "I designed the first digital version of that service (Version 1), built by the council's development team in Granicus. It put requests, review and approval in one place for the first time. Once colleagues used it, their feedback showed where it still got in the way.",
+      "Version 2 keeps the Version 1 workflow and fixes what people struggled with. It focuses on moving a case forward, from request to publish, and keeps feedback loops offline for now so the team can adopt it easily.",
     ],
     roleSummary: [
-      "I worked inside the C&E team as product and service designer across both releases.",
-      "V1: process mapping, service blueprint, workshops with the C&E team, Head of Service and requesters, system requirements, wireframes and handover.",
-      "V2: walking through live V1 cases end to end, mapping four current- and future-state journeys, scoping V2, and redesigning the requester, team and manager screens.",
+      "I worked inside the C&E team as product and service designer across both design processes.",
+      "Version 1: process mapping, service blueprint, workshops with the C&E team, Head of Service and requesters, system requirements, wireframes and handover.",
+      "Version 2: walking through live Version 1 cases end to end, mapping four current- and future-state journeys, scoping Version 2, and redesigning the requester, team and manager screens.",
     ],
     highlights: [],
     coverImage: {
@@ -484,31 +484,29 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        title: "Before V1",
+        title: "Before Version 1",
         timeline: true,
         content:
-          "Requests came in through a Microsoft Form, and everything after that ran on email. Key documents — the consultation and engagement plan, communications plan and EqIA — arrived late or not at all. Status lived in inboxes, so delays only surfaced near go-live. Approval was informal, and nothing looked back once a consultation closed.",
+          "Requests came in through a Microsoft Form, and everything after that ran on email. Key documents arrived late or not at all. Status lived in inboxes, so delays only surfaced near go-live. Approval was informal, and no follow up steps were scheduled after the consultation closed.",
       },
       {
-        title: "V1: one system for three roles",
+        title: "Version 1: one system for three roles",
         timeline: true,
         content:
-          "I mapped the process: 18 steps across six groups.",
+          "For Version 1, I started by mapping the process: 18 steps across six groups. I brought requester, team and manager into one workflow with shared statuses, a structured request form and formal sign-off.",
         link: {
           lead: "See the project scope and process map in the Figma file",
           href: "https://www.figma.com/design/6OUXhzjzMTyCR60eUGdNt9/Hounslow---Gov-Service?node-id=84-12194&t=Ocbw95PmqHYMJ1p4-1",
           label: "here",
         },
-        afterSubsections:
-          "V1 brought requester, team and manager into one workflow with shared statuses, a structured request form and formal sign-off.",
       },
       {
-        title: "What V1 taught us",
+        title: "What Version 1 taught us",
         timeline: true,
         content:
-          "Five issues stood out once colleagues were using V1.",
+          "Five issues stood out once colleagues were using Version 1.",
         bullets: [
-          "Cases appeared under the same name with only a reference code, so nobody could tell projects apart.",
+          "Team dashboard wasn't customised to our team's needs. All projects appeared by reference numbers so no one could tell them apart.",
           "There was no view of what needed action first, or who a case was waiting on.",
           "Asking for more information meant one free-text box, and the conversation moved back to email anyway.",
           "After submitting, only the go-live and close dates could change. Every other update lived in email.",
@@ -516,17 +514,15 @@ export const projects: Project[] = [
         ],
       },
       {
-        title: "V2 scope: forward only",
+        title: "Version 2 scope: forward only",
         timeline: true,
-        content: [
-          "In V2, every step forward happens in the system: submit, assign, review, submit for approval, approve and publish. The kick-off meeting, preparing documents with the Comms team and any going back stay offline. Requesters and team members can both edit the form and send it forward.",
-          "Why feedback loops wait for V3. Feedback loops stay out of the system in V2 to make adoption easier. Sending a case back still happens by email or in a meeting, as the team does today. The loops come back in V3, once the forward flow is part of daily work.",
-        ],
+        content:
+          "For Version 2, I addressed these issues one by one. Every step forward happens in the system: submit, assign, review, submit for approval, approve and publish. The kick-off meeting, preparing documents with the Comms team and any going back stay offline. The feedback loop stayed out of the system in Version 2 to make team adoption easier and is planned for reintroduction to Version 3. Requesters and team members can both edit the form and send it forward.",
       },
       {
-        title: "Design: V1 feedback, V2 answer",
+        title: "Design: Version 1 feedback, Version 2 answer",
         content:
-          "All screens use one design system, taken from the existing colleague portal so it feels familiar.",
+          "All screens use one design system - based on Sharepoint.",
         numberedSubsections: true,
         subsections: [
           {
@@ -543,7 +539,7 @@ export const projects: Project[] = [
             title: "Updates to the form.",
             content: [
               "Requesters update their request from a Your requests page. The team can edit any answer, with the previous value shown and a reason logged.",
-              "Every case also has an activity timeline showing where the request has been. In V1, people couldn't tell where a request was, so this mattered most.",
+              "Every case also has an activity timeline showing where the request has been. In Version 1, people couldn't tell where a request was, so this mattered most.",
             ],
           },
           {
@@ -556,22 +552,58 @@ export const projects: Project[] = [
         imagesZoomable: true,
         images: [
           {
-            label: "V1 CaseViewer: task list",
-            version: "V1",
+            label: "Version 1 CaseViewer: task list",
+            version: "Version 1",
             caption: "CaseViewer: task list",
             src: "/work/hounslow-govservice/v1-caseviewer-task-list.png",
-            alt: "V1 CaseViewer task list, with case rows, due dates, and a note that the task name is the only stage shown",
+            alt: "Version 1 CaseViewer task list, with case rows, due dates, and a note that the task name is the only stage shown",
             width: 2880,
             height: 2250,
           },
           {
-            label: "V2 Dashboard (team and manager)",
-            version: "V2",
+            label: "Version 2 Dashboard (team and manager)",
+            version: "Version 2",
             caption: "Dashboard (team and manager)",
             src: "/work/hounslow-govservice/v2-dashboard.png",
-            alt: "V2 shared dashboard for the C&E team and manager, with action queues, pipeline lanes, and all cases",
+            alt: "Version 2 shared dashboard for the C&E team and manager, with action queues, pipeline lanes, and all cases",
             width: 2880,
             height: 3660,
+          },
+          {
+            label: "Version 1 Case details, eight tabs",
+            version: "Version 1",
+            caption: "Case details, eight tabs",
+            src: "/work/hounslow-govservice/v1-case-details.png",
+            alt: "Version 1 case details form with eight tabs, including guidance, lead officer, stakeholders and EqIA",
+            width: 2880,
+            height: 3608,
+          },
+          {
+            label: "Version 2 Project details, four steps",
+            version: "Version 2",
+            caption: "Project details, four steps",
+            src: "/work/hounslow-govservice/v2-project-details.png",
+            alt: "Version 2 project details form in four steps, with a ward list shown when some wards are selected",
+            width: 2880,
+            height: 4096,
+          },
+          {
+            label: "Version 2 Activity timeline",
+            version: "Version 2",
+            caption: "Activity timeline",
+            src: "/work/hounslow-govservice/v2-activity-timeline.png",
+            alt: "Version 2 team review of an updated request, with an activity timeline showing where the case has been",
+            width: 2880,
+            height: 3318,
+          },
+          {
+            label: "Version 2 A clearer decision for the manager",
+            version: "Version 2",
+            caption: "A clearer decision for the manager",
+            src: "/work/hounslow-govservice/v2-manager-decision.png",
+            alt: "Version 2 manager review with the team recommendation, documents and a decision on one page",
+            width: 2880,
+            height: 3690,
           },
         ],
         link: {
@@ -584,7 +616,7 @@ export const projects: Project[] = [
         title: "Journeys",
         content: [
           "I mapped four journeys, current and future state: requester submitting, team reviewing, updating the form, and manager approving.",
-          "The current state comes from walking through real V1 cases. The feelings in the maps are assumptions, to test once V2 is in use.",
+          "The current state comes from walking through real Version 1 cases. The feelings in the maps are assumptions, to test once Version 2 is in use.",
         ],
         imagesLayout: "scroll",
         imagesZoomable: true,
@@ -665,22 +697,19 @@ export const projects: Project[] = [
       },
       {
         title: "Outcome and what's next",
-        content:
-          "V2 is scoped and designed. The forward flow is the release. Feedback loops, and everything after publish, wait until that flow is part of daily work.",
+        content: "Version 2 is scoped and designed.",
         bullets: [
-          "Deliverables: V2 scope process map, four journey maps, requester wireframes, and team and manager wireframes.",
-          "V3: feedback loops in the system, already wireframed — request more information, and send back to the team.",
-          "After that: what happens after publish, including midpoint review, close, evaluation and measuring outcomes.",
+          "Deliverables: I delivered Version 2 scope process map, four journey maps, requester wireframes, and team and manager wireframes.",
+          "Saved for Version 3: feedback loops in the system, already wireframed but removed — request more information, and send back to the team.",
         ],
       },
       {
         title: "Reflections",
         bullets: [
-          "Map the process before the screens. The biggest gains came from agreeing the workflow.",
-          "Design for hand-offs, not just roles. Shared statuses and one case history did more than any single screen.",
-          "A live release is the best research. Walking through real cases showed problems no workshop did.",
-          "Ship less to get adoption. Leaving the loops out made V2 smaller and easier to roll out.",
-          "Policy background helps. It made it easier to turn a strategic goal into system requirements.",
+          "The biggest gains came from agreeing the workflow. Mapping the process was invaluable before designing the screens.",
+          "Design for hand-offs was critical for continuation of service. Shared statuses and one case history was more valuable than any single screen.",
+          "Walking through real cases showed problems no workshop really did.",
+          "Understanding policy played a huge role to turn a strategic goal into system requirements.",
         ],
       },
     ],

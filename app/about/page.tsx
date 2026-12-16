@@ -20,9 +20,9 @@ const employmentHistory = [
         title: "Project lead",
         dates: "2025–2026",
         description:
-          "In-house project lead for the Consultations and Engagement service, across V1 and V2.",
+          "In-house project lead for the Consultations and Engagement service, across Version 1 and Version 2.",
         fullDescription:
-          "V1 took consultation requests off Microsoft Forms and email and into one workflow for requester, team and manager, built by the council's development team in Granicus. V2 responds to how colleagues used that live service: a forward-only flow from request to publish, with feedback loops left offline so the team can adopt it. Evaluation and the steps after publish come later.",
+          "Version 1 took consultation requests off Microsoft Forms and email and into one workflow for requester, team and manager, built by the council's development team in Granicus. Version 2 responds to how colleagues used that live service: a forward-only flow from request to publish, with feedback loops left offline so the team can adopt it. Evaluation and the steps after publish come later.",
       },
     ],
   },
