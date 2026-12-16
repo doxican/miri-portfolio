@@ -20,9 +20,9 @@ const employmentHistory = [
         title: "Project lead",
         dates: "2025–2026",
         description:
-          "In-house project lead for the Consultations and Engagement service. I mapped the team's process and designed the requirements, wireframes and shared dashboard, then handed them to the council's internal development team.",
+          "In-house project lead for the Consultations and Engagement service, across V1 and V2.",
         fullDescription:
-          "Working within the constraints of an existing government platform, I mapped the team's fragmented manual processes and turned them into a structured, trackable digital workflow. That covered the service architecture, user journeys and interface across three roles — requester, team and manager — and a shared dashboard so the team and managers see one view of case stages and next actions. The requirements and wireframes were handed over to the council's internal development team. The next iteration adds evaluation, so the service can close the loop with residents once a consultation is live.",
+          "V1 took consultation requests off Microsoft Forms and email and into one workflow for requester, team and manager, built by the council's development team in Granicus. V2 responds to how colleagues used that live service: a forward-only flow from request to publish, with feedback loops left offline so the team can adopt it. Evaluation and the steps after publish come later.",
       },
     ],
   },

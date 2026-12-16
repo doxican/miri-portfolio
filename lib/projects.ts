@@ -46,6 +46,7 @@ export type Project = {
     collapsibleSubsectionsLabel?: string;
     collapsibleSubsectionsOpen?: boolean;
     afterSubsections?: string;
+    timeline?: boolean;
     subsections?: {
       title: string;
       content?: string | string[];
@@ -99,7 +100,8 @@ export type Project = {
         label: string;
       };
     }[];
-    imagesLayout?: "grid" | "grid-3" | "stack" | "carousel" | "accordion";
+    imagesLayout?: "grid" | "grid-3" | "stack" | "carousel" | "accordion" | "scroll";
+    imagesZoomable?: boolean;
     imagesHeading?: string;
     imagesItems?: {
       title?: string;
@@ -125,6 +127,7 @@ export type Project = {
     images?: {
       label: string;
       caption?: string;
+      version?: string;
       preContent?: string;
       src?: string;
       alt?: string;
@@ -447,23 +450,23 @@ export const projects: Project[] = [
   },
   {
     slug: "hounslow-govservice",
-    title: "Consultations and Engagement service",
+    title: "GovService: from a live V1 to a V2 people can adopt",
     subtitle:
       "Internal workflow design for public consultations at Hounslow Council",
     client: "London Borough of Hounslow (in-house)",
     clientLabel: "Organisation",
-    role: "Product and service designer, Consultations and Engagement team",
+    role: "Product and service designer, Consultations and Engagement (C&E) team",
     dates: "2025–2026",
     location: "London, UK",
     overview: [
-      "Hounslow Council wants residents to help shape the decisions that affect them. Public consultations are central to that — but the internal process behind each one was held together by forms and email, with no shared view of where a request stood or whether it was ready to go live.",
-      "I redesigned that process as a structured digital service for the Consultations and Engagement team: from request through team review and manager approval to publication. The work covered process mapping, system requirements, and wireframes for three roles, handed over to the council's internal development team.",
-      "The aim was straightforward: consultations that run on time, with clearer hand-offs between colleagues — and a foundation for closing the loop with residents once a consultation is live.",
-      "I did this from inside the team that runs the service: I mapped my own colleagues' process, then designed the system we would use ourselves.",
+      "Hounslow runs public consultations so residents can shape council decisions. Behind each one is an internal request that used to travel by Microsoft Form and email.",
+      "I designed the first digital version of that service (V1), built by the council's development team in Granicus. It put requests, review and approval in one place for the first time. Once colleagues used it, their feedback showed where it still got in the way.",
+      "V2 keeps the V1 workflow and fixes what people struggled with. It focuses on moving a case forward, from request to publish, and keeps feedback loops offline for now so the team can adopt it easily.",
     ],
     roleSummary: [
-      "Process mapping · Service blueprint · Stakeholder workshops · System requirements · Wireframes for requester, team and manager views · Shared dashboard · Handover to the internal development team",
-      "Working in-house, I ran working sessions with the C&E team, the Head of Service and requesters from service areas, and worked with the internal development team through handover.",
+      "I worked inside the C&E team as product and service designer across both releases.",
+      "V1: process mapping, service blueprint, workshops with the C&E team, Head of Service and requesters, system requirements, wireframes and handover.",
+      "V2: walking through live V1 cases end to end, mapping four current- and future-state journeys, scoping V2, and redesigning the requester, team and manager screens.",
     ],
     highlights: [],
     coverImage: {
@@ -481,128 +484,94 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        title: "The problem",
-        content: [
-          "The internal process behind each consultation made both goals hard to meet. Colleagues in service areas asked the C&E team for a consultation through a Microsoft Form, and everything after that happened over email.",
-        ],
-        bullets: [
-          "Requests arrived incomplete. Key documents — the engagement plan, communications plan, and Equality Impact Assessment — came later, if at all.",
-          "No one could see where a case was. Status lived in inboxes, so delays only surfaced close to go-live.",
-          "Approval was informal. It wasn’t always clear who had signed off, or when.",
-          "The loop rarely closed. Once a consultation was published, there was no built-in step for evaluation and feedback to residents.",
-        ],
-      },
-      {
-        title: "My approach",
+        title: "Before V1",
+        timeline: true,
         content:
-          "My brief was to understand the current process, find where it broke down, and define what the new system needed to do.",
-        numberedSubsections: true,
-        collapsibleSubsectionsLabel: "Four steps",
-        subsections: [
-          {
-            title: "Understand",
-            content:
-              "Mapped the existing process with the C&E team, step by step and role by role.",
-          },
-          {
-            title: "Diagnose",
-            content:
-              "Built a service blueprint to see what happens front-stage, back-stage and in supporting teams.",
-          },
-          {
-            title: "Agree",
-            content:
-              "Ran working sessions with the team, the Head of Service and requesters to agree one future workflow.",
-          },
-          {
-            title: "Define and design",
-            content:
-              "Turned the workflow into requirements and wireframes for the council's internal development team, and refined them with that team. The service had to be built on Granicus, the council's existing platform.",
-          },
-        ],
+          "Requests came in through a Microsoft Form, and everything after that ran on email. Key documents — the consultation and engagement plan, communications plan and EqIA — arrived late or not at all. Status lived in inboxes, so delays only surfaced near go-live. Approval was informal, and nothing looked back once a consultation closed.",
       },
       {
-        title: "Research and insights",
+        title: "V1: one system for three roles",
+        timeline: true,
         content:
-          "Mapping the current process showed 18 steps across six groups: senior staff, residents, the consultation lead, the C&E team, Policy and Insight, and other staff. The service blueprint and feedback from the Head of Service pointed to three insights.",
-        numberedSubsections: true,
-        subsections: [
-          {
-            title: "Three roles, one invisible hand-off chain.",
-            content:
-              "Requesters, the C&E team and the approving manager each saw only their own part of the process.",
-          },
-          {
-            title: "Quality depends on what arrives first.",
-            content:
-              "The engagement plan, communications plan and EqIA decide whether a consultation is ready. They needed to be requested in a structured way, not chased by email.",
-          },
-          {
-            title: "Evaluation was the missing stage.",
-            content:
-              "The Head of Service’s questions — “Did we reach the right people at the right time?”, “Were KPIs met?” — had nowhere to live in the process.",
-          },
-        ],
-      },
-      {
-        title: "Defining requirements",
-        content: [
-          "We agreed one workflow across the three roles. Two loops send work back: from the team to the requester, and from the manager to the team. I turned this into requirements for the council's internal development team.",
-          "Publishing is the goal of this release. Evaluation is the planned extension that closes the loop.",
-        ],
-        collapsibleBullets: true,
-        collapsibleBulletsOpen: true,
-        bulletsLabel: "Requirements",
-        bullets: [
-          "Structured request form that asks for the C&E plan, communications plan and EqIA — so requests arrive complete the first time.",
-          "Shared case statuses that follow the workflow, from Submitted to Published — one picture of where every case is.",
-          "“Request more information” with a message, the documents needed, a reply-by date and an optional kick-off meeting — replacing chasing by email.",
-          "Formal approval step: approve, or send back with feedback — clear, recorded sign-off for managers.",
-          "Notifications at every hand-off — no one waits without knowing why.",
-          "Activity history on every case — accountability and an audit trail.",
-          "Publishing checklist before go-live — every consultation published to the same standard.",
-          "Evaluation stage as a planned extension — closes the loop with residents.",
-        ],
-      },
-      {
-        title: "Design",
-        content:
-          "I designed three connected views on one design system, extracted from the existing colleague portal so the new screens would feel familiar.",
-        numberedSubsections: true,
-        collapsibleSubsectionsLabel: "Main design choices",
-        collapsibleSubsectionsOpen: true,
+          "I mapped the process: 18 steps across six groups.",
+        link: {
+          lead: "See the project scope and process map in the Figma file",
+          href: "https://www.figma.com/design/6OUXhzjzMTyCR60eUGdNt9/Hounslow---Gov-Service?node-id=84-12194&t=Ocbw95PmqHYMJ1p4-1",
+          label: "here",
+        },
         afterSubsections:
-          "I walked the C&E team through the wireframes before handover.",
+          "V1 brought requester, team and manager into one workflow with shared statuses, a structured request form and formal sign-off.",
+      },
+      {
+        title: "What V1 taught us",
+        timeline: true,
+        content:
+          "Five issues stood out once colleagues were using V1.",
+        bullets: [
+          "Cases appeared under the same name with only a reference code, so nobody could tell projects apart.",
+          "There was no view of what needed action first, or who a case was waiting on.",
+          "Asking for more information meant one free-text box, and the conversation moved back to email anyway.",
+          "After submitting, only the go-live and close dates could change. Every other update lived in email.",
+          "The manager approved without a recommendation from the team, and missing plans or an EqIA weren't flagged.",
+        ],
+      },
+      {
+        title: "V2 scope: forward only",
+        timeline: true,
+        content: [
+          "In V2, every step forward happens in the system: submit, assign, review, submit for approval, approve and publish. The kick-off meeting, preparing documents with the Comms team and any going back stay offline. Requesters and team members can both edit the form and send it forward.",
+          "Why feedback loops wait for V3. Feedback loops stay out of the system in V2 to make adoption easier. Sending a case back still happens by email or in a meeting, as the team does today. The loops come back in V3, once the forward flow is part of daily work.",
+        ],
+      },
+      {
+        title: "Design: V1 feedback, V2 answer",
+        content:
+          "All screens use one design system, taken from the existing colleague portal so it feels familiar.",
+        numberedSubsections: true,
         subsections: [
           {
-            title: "Requester journey",
+            title: "A dashboard that names the work.",
+            content:
+              "Cases show the project name, status, owner and go-live date. A “Needs your action” queue and pipeline counts show what to pick up next.",
+          },
+          {
+            title: "A shorter request form.",
+            content:
+              "Four steps instead of nine tabs, proper date fields, follow-up questions only when they apply, one EqIA question, and a Check your answers page before submitting.",
+          },
+          {
+            title: "Updates to the form.",
             content: [
-              "I recreated the current form, critiqued it, and redesigned it around ten improvements, some of which include:",
-            ],
-            bullets: [
-              "A four-section progress stepper instead of nine wrapping tabs",
-              "Clear error messages and proper date fields",
-              "Follow-up questions that only appear when needed — for example, ward selection and Cabinet details",
-              "One simple EqIA status question",
-              "One main action per page",
+              "Requesters update their request from a Your requests page. The team can edit any answer, with the previous value shown and a reason logged.",
+              "Every case also has an activity timeline showing where the request has been. In V1, people couldn't tell where a request was, so this mattered most.",
             ],
           },
           {
-            title: "One dashboard for the team and the manager",
+            title: "A clearer decision for the manager.",
             content:
-              "Both roles start from the same screen: “Needs your action” puts the viewer’s own queue first, with the other role’s queue alongside; pipeline counts show one per workflow stage and who the case is waiting on; and the case table shows a status label and the next action on every case.",
-          },
-          {
-            title: "Case views for each step",
-            content:
-              "Each step of the workflow has its own screen: review, request more information, re-review, approve or send back, respond to feedback, publish. Every screen shares the same progress bar, status label and activity history, so a case reads the same whoever opens it.",
+              "The team's recommendation and the documents sit on one review page.",
           },
         ],
-        imagesLayout: "stack",
+        imagesLayout: "scroll",
+        imagesZoomable: true,
         images: [
           {
-            label: "Project screenshots or wireframes",
-            aspectRatio: "video",
+            label: "V1 CaseViewer: task list",
+            version: "V1",
+            caption: "CaseViewer: task list",
+            src: "/work/hounslow-govservice/v1-caseviewer-task-list.png",
+            alt: "V1 CaseViewer task list, with case rows, due dates, and a note that the task name is the only stage shown",
+            width: 2880,
+            height: 2250,
+          },
+          {
+            label: "V2 Dashboard (team and manager)",
+            version: "V2",
+            caption: "Dashboard (team and manager)",
+            src: "/work/hounslow-govservice/v2-dashboard.png",
+            alt: "V2 shared dashboard for the C&E team and manager, with action queues, pipeline lanes, and all cases",
+            width: 2880,
+            height: 3660,
           },
         ],
         link: {
@@ -612,23 +581,106 @@ export const projects: Project[] = [
         },
       },
       {
-        title: "Outcome",
+        title: "Journeys",
         content: [
-          "Requirements and wireframes were handed over to the council's internal development team for build.",
-          "The next iteration adds evaluation as an extension: findings analysed against agreed measures, feedback to residents, and lessons learnt fed into the next consultation. This is the step that fully closes the loop.",
+          "I mapped four journeys, current and future state: requester submitting, team reviewing, updating the form, and manager approving.",
+          "The current state comes from walking through real V1 cases. The feelings in the maps are assumptions, to test once V2 is in use.",
         ],
+        imagesLayout: "scroll",
+        imagesZoomable: true,
+        images: [
+          {
+            label: "Journey 1 current state",
+            caption:
+              "Journey 1 — Requester submitting the form, current state",
+            src: "/work/hounslow-govservice/journey-1-current.png",
+            alt: "Journey map for a requester submitting the form, current state, from finding the service through to waiting on email",
+            width: 4754,
+            height: 2767,
+          },
+          {
+            label: "Journey 1 future state",
+            caption:
+              "Journey 1 — Requester submitting the form, future state",
+            src: "/work/hounslow-govservice/journey-1-future.png",
+            alt: "Journey map for a requester submitting the form, future state, across the four-step form",
+            width: 4754,
+            height: 3148,
+          },
+          {
+            label: "Journey 2 current state",
+            caption:
+              "Journey 2 — Team member reviewing the form, current state",
+            src: "/work/hounslow-govservice/journey-2-current.png",
+            alt: "Journey map for a team member reviewing the form, current state",
+            width: 4754,
+            height: 2780,
+          },
+          {
+            label: "Journey 2 future state",
+            caption:
+              "Journey 2 — Team member reviewing the form, future state",
+            src: "/work/hounslow-govservice/journey-2-future.png",
+            alt: "Journey map for a team member reviewing the form, future state",
+            width: 4754,
+            height: 2657,
+          },
+          {
+            label: "Journey 3 current state",
+            caption:
+              "Journey 3 — Updating the form, current state",
+            src: "/work/hounslow-govservice/journey-3-current.png",
+            alt: "Journey map for updating the form, current state, across requester, team member and manager",
+            width: 4754,
+            height: 2747,
+          },
+          {
+            label: "Journey 3 future state",
+            caption:
+              "Journey 3 — Updating the form, future state",
+            src: "/work/hounslow-govservice/journey-3-future.png",
+            alt: "Journey map for updating the form, future state, across requester, team member and manager",
+            width: 4754,
+            height: 2677,
+          },
+          {
+            label: "Journey 4 current state",
+            caption:
+              "Journey 4 — Manager approval to publish, current state",
+            src: "/work/hounslow-govservice/journey-4-current.png",
+            alt: "Journey map for manager approval to publish, current state",
+            width: 4754,
+            height: 2707,
+          },
+          {
+            label: "Journey 4 future state",
+            caption:
+              "Journey 4 — Manager approval to publish, future state",
+            src: "/work/hounslow-govservice/journey-4-future.png",
+            alt: "Journey map for manager approval to publish, future state",
+            width: 4754,
+            height: 2717,
+          },
+        ],
+      },
+      {
+        title: "Outcome and what's next",
+        content:
+          "V2 is scoped and designed. The forward flow is the release. Feedback loops, and everything after publish, wait until that flow is part of daily work.",
         bullets: [
-          "Process map and improvement backlog for the C&E service",
-          "System requirements for the build",
-          "Wireframes for requester, team and manager views, plus a shared dashboard",
+          "Deliverables: V2 scope process map, four journey maps, requester wireframes, and team and manager wireframes.",
+          "V3: feedback loops in the system, already wireframed — request more information, and send back to the team.",
+          "After that: what happens after publish, including midpoint review, close, evaluation and measuring outcomes.",
         ],
       },
       {
         title: "Reflections",
         bullets: [
-          "Map the process before designing the screens. The biggest wins came from agreeing the workflow, not from the UI.",
-          "Design for hand-offs, not just roles. Most delays happened between people, so shared statuses and one activity history did more than any single screen.",
-          "Policy thinking helps. My public-sector background helped me translate a strategic objective into system requirements.",
+          "Map the process before the screens. The biggest gains came from agreeing the workflow.",
+          "Design for hand-offs, not just roles. Shared statuses and one case history did more than any single screen.",
+          "A live release is the best research. Walking through real cases showed problems no workshop did.",
+          "Ship less to get adoption. Leaving the loops out made V2 smaller and easier to roll out.",
+          "Policy background helps. It made it easier to turn a strategic goal into system requirements.",
         ],
       },
     ],

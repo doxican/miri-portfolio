@@ -7,6 +7,7 @@ import ImagePlaceholder from "@/components/ImagePlaceholder";
 import ColourPaletteTable from "@/components/ColourPaletteTable";
 import SubsectionContent from "@/components/SubsectionContent";
 import CaseStudyImageCarousel from "@/components/CaseStudyImageCarousel";
+import CaseStudyScrollGallery from "@/components/CaseStudyScrollGallery";
 import DesignChoicesAccordion from "@/components/DesignChoicesAccordion";
 import CaseStudySubsectionsAccordion from "@/components/CaseStudySubsectionsAccordion";
 import CollapsibleBulletList from "@/components/CollapsibleBulletList";
@@ -220,8 +221,27 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         )}
       </section>
 
-      {project.sections?.map((section) => (
-        <section key={section.title} className="mb-16 space-y-4">
+      {project.sections?.map((section, index, sections) => {
+        const onTimeline = Boolean(section.timeline);
+        const nextOnTimeline = Boolean(sections[index + 1]?.timeline);
+
+        return (
+        <section
+          key={section.title}
+          className={
+            onTimeline
+              ? `relative ml-1 space-y-4 border-l border-foreground/40 pb-12 pl-8 ${
+                  nextOnTimeline ? "" : "mb-16"
+                }`
+              : "mb-16 space-y-4"
+          }
+        >
+          {onTimeline && (
+            <span
+              className="absolute top-2.5 -left-[5px] size-2.5 rounded-full border-2 border-foreground bg-background"
+              aria-hidden="true"
+            />
+          )}
           <h2 className="text-2xl font-medium tracking-tight">
             {section.title}
           </h2>
@@ -529,6 +549,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             section.images.length > 0 && (
             section.imagesLayout === "carousel" ? (
               <CaseStudyImageCarousel images={section.images} />
+            ) : section.imagesLayout === "scroll" ? (
+              <CaseStudyScrollGallery
+                images={section.images}
+                zoomable={section.imagesZoomable}
+              />
             ) : (
             <ul
               className={`gap-6 pt-4 sm:gap-8 ${
@@ -541,6 +566,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             >
               {section.images.map((image) => (
                 <li key={image.label} className="space-y-3">
+                  {image.version && (
+                    <p className="text-base font-medium leading-relaxed text-[#e23b32]">
+                      {image.version}
+                      {image.caption ? ` ${image.caption}` : ""}
+                    </p>
+                  )}
                   {image.preContent && (
                     <p className="text-lg leading-relaxed text-muted">
                       {image.preContent}
@@ -565,7 +596,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                       aspectRatio={image.aspectRatio ?? "video"}
                     />
                   )}
-                  {image.caption && (
+                  {image.caption && !image.version && (
                     <p className="mt-6 text-base leading-relaxed text-muted">
                       {image.caption}
                     </p>
@@ -602,7 +633,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </div>
           ))}
         </section>
-      ))}
+        );
+      })}
 
       {!project.sections?.some(
         (section) =>
