@@ -450,12 +450,12 @@ export const projects: Project[] = [
   },
   {
     slug: "hounslow-govservice",
-    title: "GovService: from a live Version 1 to a Version 2 people can adopt",
+    title: "Consultations and Engagement service",
     subtitle:
       "Internal workflow design for public consultations at Hounslow Council",
     client: "London Borough of Hounslow (in-house)",
     clientLabel: "Organisation",
-    role: "Product and service designer, Consultations and Engagement (C&E) team",
+    role: "Product and service designer, Consultations and Engagement",
     dates: "2025–2026",
     location: "London, UK",
     overview: [
